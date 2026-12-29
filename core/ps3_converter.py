@@ -765,7 +765,7 @@ def convert_gamedata(gamedata_path: str, output_dir: str, progress_mgr=None):
         gamedata = f.read()
 
     entries = parse_gamedata_index(gamedata)
-    mcr_entries = [(n, l, o) for n, l, o in entries if n.endswith(".mcr")]
+    mcr_entries = [(n, l, o) for n, l, o in entries if n.endswith(".mcr") and l > 0]
     print(f"Found {len(mcr_entries)} MCR region files")
 
     # Build task list: (region_name, dest_path)

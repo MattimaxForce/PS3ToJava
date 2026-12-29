@@ -41,7 +41,7 @@ def region_output_name(region_name: str) -> tuple[str, str]:
 def chunk_payloads(gamedata: bytes):
     entries = {name: (length, off) for name, length, off in parse_gamedata_index(gamedata)}
     for name, (length, off) in entries.items():
-        if not name.endswith('.mcr'):
+        if not name.endswith('.mcr') or length == 0:
             continue
         rd = gamedata[off:off + length]
         m = re.search(r'(?:DIM-1/|DIM1/|DIM-1|DIM1)?r\.(-?\d+)\.(-?\d+)\.mcr', name.replace('\\', '/'))
